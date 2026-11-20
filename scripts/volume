@@ -1,3 +1,6 @@
-#!/bin/bash 
-vol="$(pamixer --get-volume)"
-echo "${vol}% volume "
+#!/bin/bash
+vol="$(amixer get Master | grep -o '[0-9]*%' | head -n1)"
+echo "${vol} volume"
+
+#vol="$(pamixer --get-volume)"
+#echo "${vol}% volume "
