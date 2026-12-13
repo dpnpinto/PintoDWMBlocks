@@ -1,4 +1,4 @@
 #!/bin/bash 
 
 vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf "%.0f%%\n", $2 * 100}')
-echo "${vol} som"
+echo "${vol} VOL"
