@@ -1,6 +1,4 @@
-#!/bin/bash
-vol="$(amixer get Master | grep -o '[0-9]*%' | head -n1)"
-echo "${vol} volume"
+#!/bin/bash 
 
-#vol="$(pamixer --get-volume)"
-#echo "${vol}% volume "
+vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf "%.0f%%\n", $2 * 100}')
+echo "${vol} som"
